@@ -20,10 +20,8 @@ else:
 
 
 def get_version(fname=os.path.join('pyflakes', '__init__.py')):
-    with open(fname) as f:
-        for line in f:
-            if line.startswith('__version__'):
-                return eval(line.split('=')[-1])
+    """TODO: Implement this function"""
+    pass
 
 
 def get_long_description():

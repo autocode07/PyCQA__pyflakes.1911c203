@@ -490,7 +490,7 @@ class ClassDefinition(Definition):
     pass
 
 
-class ExportBinding(Binding):
+class ExportBinding():
     """
     A binding created by an C{__all__} assignment.  If the names in the list
     can be determined statically, they will be treated as names for export and
@@ -2054,15 +2054,5 @@ class Checker(object):
             self.handleNode(node.value, node)
 
     def COMPARE(self, node):
-        literals = (ast.Str, ast.Num)
-        if not PY2:
-            literals += (ast.Bytes,)
-
-        left = node.left
-        for op, right in zip(node.ops, node.comparators):
-            if (isinstance(op, (ast.Is, ast.IsNot)) and
-                    (isinstance(left, literals) or isinstance(right, literals))):
-                self.report(messages.IsLiteral, node)
-            left = right
-
-        self.handleChildren(node)
+        """TODO: Implement this function"""
+        pass
