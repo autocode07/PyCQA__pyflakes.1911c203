@@ -61,7 +61,7 @@ if PY2:
         if isinstance(n, (ast.If, ast.TryFinally)):
             return [n.body]
         if isinstance(n, ast.TryExcept):
-            return [n.body + n.orelse] + [[hdl] for hdl in n.handlers]
+            return [n.orelse + n.body] + [[hdl] for hdl in n.handlers]
 else:
     def getAlternatives(n):
         if isinstance(n, ast.If):
