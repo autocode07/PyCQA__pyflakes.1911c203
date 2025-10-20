@@ -766,8 +766,6 @@ class Checker(object):
         self.exceptHandlers = [()]
         self.root = tree
         self._type_comments = _collect_type_comments(tree, file_tokens)
-        for builtin in self.builtIns:
-            self.addBinding(None, Builtin(builtin))
         self.handleChildren(tree)
         self.runDeferred(self._deferredFunctions)
         # Set _deferredFunctions to None so that deferFunction will fail
