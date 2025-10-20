@@ -904,6 +904,7 @@ class Checker(object):
                         self.report(messg, node, value.name, value.source)
 
     def pushScope(self, scopeClass=FunctionScope):
+        """TODO: Implement this function"""
         self.scopeStack.append(scopeClass())
 
     def report(self, messageClass, *args, **kwargs):
@@ -1906,28 +1907,9 @@ class Checker(object):
         self.handleNodeLoad(node.target)
         self.handleNode(node.value, node)
         self.handleNode(node.target, node)
-
     def TUPLE(self, node):
-        if not PY2 and isinstance(node.ctx, ast.Store):
-            # Python 3 advanced tuple unpacking: a, *b, c = d.
-            # Only one starred expression is allowed, and no more than 1<<8
-            # assignments are allowed before a stared expression. There is
-            # also a limit of 1<<24 expressions after the starred expression,
-            # which is impossible to test due to memory restrictions, but we
-            # add it here anyway
-            has_starred = False
-            star_loc = -1
-            for i, n in enumerate(node.elts):
-                if isinstance(n, ast.Starred):
-                    if has_starred:
-                        self.report(messages.TwoStarredExpressions, node)
-                        # The SyntaxError doesn't distinguish two from more
-                        # than two.
-                        break
-                    has_starred = True
-                    star_loc = i
-            if star_loc >= 1 << 8 or len(node.elts) - star_loc - 1 >= 1 << 24:
-                self.report(messages.TooManyExpressionsInStarredAssignment, node)
+        """TODO: Implement this function"""
+        pass
         self.handleChildren(node)
 
     LIST = TUPLE
@@ -2054,15 +2036,5 @@ class Checker(object):
             self.handleNode(node.value, node)
 
     def COMPARE(self, node):
-        literals = (ast.Str, ast.Num)
-        if not PY2:
-            literals += (ast.Bytes,)
-
-        left = node.left
-        for op, right in zip(node.ops, node.comparators):
-            if (isinstance(op, (ast.Is, ast.IsNot)) and
-                    (isinstance(left, literals) or isinstance(right, literals))):
-                self.report(messages.IsLiteral, node)
-            left = right
-
-        self.handleChildren(node)
+        """TODO: Implement this function"""
+        pass
