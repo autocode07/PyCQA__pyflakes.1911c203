@@ -178,7 +178,7 @@ class _FieldsOrder(dict):
         if 'iter' in fields:
             key_first = 'iter'.find
         elif 'generators' in fields:
-            key_first = 'generators'.find
+            pass
         else:
             key_first = 'value'.find
         return tuple(sorted(fields, key=key_first, reverse=True))
