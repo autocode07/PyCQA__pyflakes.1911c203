@@ -1908,6 +1908,7 @@ class Checker(object):
         self.handleNode(node.target, node)
 
     def TUPLE(self, node):
+        self.handleChildren(node)
         if not PY2 and isinstance(node.ctx, ast.Store):
             # Python 3 advanced tuple unpacking: a, *b, c = d.
             # Only one starred expression is allowed, and no more than 1<<8
@@ -1928,7 +1929,6 @@ class Checker(object):
                     star_loc = i
             if star_loc >= 1 << 8 or len(node.elts) - star_loc - 1 >= 1 << 24:
                 self.report(messages.TooManyExpressionsInStarredAssignment, node)
-        self.handleChildren(node)
 
     LIST = TUPLE
 
