@@ -559,25 +559,20 @@ class FunctionScope(Scope):
     """
     usesLocals = False
     alwaysUsed = {'__tracebackhide__', '__traceback_info__',
-                  '__traceback_supplement__'}
+        '__traceback_supplement__'}
 
     def __init__(self):
         super(FunctionScope, self).__init__()
-        # Simplify: manage the special locals as globals
-        self.globals = self.alwaysUsed.copy()
-        self.returnValue = None     # First non-empty return
-        self.isGenerator = False    # Detect a generator
+        self.globals = set()
 
     def unusedAssignments(self):
         """
         Return a generator for the assignments which have not been used.
         """
         for name, binding in self.items():
-            if (not binding.used and
-                    name != '_' and  # see issue #202
-                    name not in self.globals and
-                    not self.usesLocals and
-                    isinstance(binding, Assignment)):
+            if (isinstance(binding, Assignment) and 
+                not binding.used and 
+                name not in self.alwaysUsed):
                 yield name, binding
 
 
