@@ -927,9 +927,6 @@ class Checker(object):
             return None
         if lnode is rnode:
             return lnode
-
-        if (lnode._pyflakes_depth > rnode._pyflakes_depth):
-            return self.getCommonAncestor(lnode._pyflakes_parent, rnode, stop)
         if (lnode._pyflakes_depth < rnode._pyflakes_depth):
             return self.getCommonAncestor(lnode, rnode._pyflakes_parent, stop)
         return self.getCommonAncestor(
