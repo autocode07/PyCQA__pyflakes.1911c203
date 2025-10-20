@@ -1192,8 +1192,34 @@ class Checker(object):
         Determine if the given node is a docstring, as long as it is at the
         correct place in the node tree.
         """
-        return isinstance(node, ast.Str) or (isinstance(node, ast.Expr) and
-                                             isinstance(node.value, ast.Str))
+        # Check if it's a string literal directly or an expression containing a string
+        if isinstance(node, ast.Str):
+            string_node = node
+        elif isinstance(node, ast.Expr) and isinstance(node.value, ast.Str):
+            string_node = node.value
+        elif hasattr(ast, 'Constant') and isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant) and isinstance(node.value.value, str):
+            # Python 3.8+ uses ast.Constant for string literals
+            string_node = node.value
+        elif hasattr(ast, 'Constant') and isinstance(node, ast.Constant) and isinstance(node.value, str):
+            # Python 3.8+ uses ast.Constant for string literals
+            string_node = node
+        else:
+            return False
+    
+        # Now check if this string appears in the correct position to be a docstring
+        parent = getattr(node, '_pyflakes_parent', None)
+        if parent is None:
+            return False
+    
+        # For module-level docstrings
+        if isinstance(parent, ast.Module):
+            return parent.body and parent.body[0] == node
+    
+        # For function/class docstrings
+        if isinstance(parent, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            return parent.body and parent.body[0] == node
+    
+        return False
 
     def getDocstring(self, node):
         if isinstance(node, ast.Expr):
